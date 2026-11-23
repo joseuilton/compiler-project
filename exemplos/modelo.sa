@@ -1,0 +1,44 @@
+algoritmo MODELO;
+declare x, y : inteiro;
+declare ativo : logico;
+
+proc exibe(v : inteiro);
+comeca
+    imprime("valor: ", v);
+termina;
+
+func aviso : vazio;
+comeca
+    imprime("atencao");
+    devolve;
+termina;
+
+func soma(a : inteiro; b : inteiro) : inteiro;
+comeca
+    devolve a + b;
+termina;
+
+comeca
+    x = 0;
+    ativo = errado;
+    enquanto (x < 10)
+    comeca
+        se (x == 5)
+        comeca
+            x = x + 1;
+            proximo;
+        termina
+        senao
+        comeca
+            y = soma(x, 2);
+        termina;
+        se (y >= 8 && !ativo)
+        comeca
+            interrompe;
+        termina;
+        x = x + 1;
+    termina;
+    exibe(y);
+    aviso();
+    imprime("fim do programa");
+termina.

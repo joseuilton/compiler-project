@@ -1,0 +1,10 @@
+algoritmo TESTE;
+// comentário de linha
+comeca
+    x = 1 & 2;
+    y = 3 | 4;
+    z = @;
+    imprime("sem fechar);
+    /* comentário de bloco
+       nunca fechado
+termina.

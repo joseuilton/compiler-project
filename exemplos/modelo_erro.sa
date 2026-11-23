@@ -1,0 +1,7 @@
+algoritmo MODELO-ERRO;
+declare x : inteiro
+comeca
+    x := 1;
+    se x > 0
+        imprime(x);
+termina.
