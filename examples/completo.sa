@@ -1,0 +1,58 @@
+{ Exercita todas as construções da gramática. }
+programa COMPLETO;
+var a, b, c: inteiro;
+    ok, fim_laco: booleano;
+
+procedimento sem_parametros;
+inicio
+  escreva("oi");
+fim;
+
+procedimento com_parametros(p: inteiro, q: booleano);
+var local: inteiro;
+inicio
+  local := p * 2;
+  se nao q ou (local > 10) e verdadeiro entao
+  inicio
+    escreva("local = ", local, " dobro = ", local * 2);
+  fim;
+fim;
+
+funcao fatorial(n: inteiro): inteiro;
+var r: inteiro;
+inicio
+  r := 1;
+  enquanto n > 1 faca
+  inicio
+    r := r * n;
+    n := n - 1;
+  fim;
+  retorna r;
+fim;
+
+funcao constante: booleano;
+inicio
+  retorna falso;
+fim;
+
+inicio
+  a := -5 + 3 * (2 - 1) / 1;
+  b := fatorial(a);
+  c := +b;
+  ok := a != b;
+  fim_laco := constante();
+  sem_parametros;
+  sem_parametros();
+  com_parametros(a, ok);
+  enquanto nao fim_laco faca
+  inicio
+    se a <= 0 entao
+    inicio
+      fim_laco := verdadeiro;
+      continue;
+    fim;
+    a := a - 1;
+    se a == 3 entao inicio pare; fim;
+  fim;
+  escreva(a, b, c, a >= b);
+fim.
