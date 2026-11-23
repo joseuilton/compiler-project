@@ -1,0 +1,7 @@
+programa MODELO-ERRADO;
+var x: inteiro;
+inicio
+  x := 1
+  se x > 0 entao
+    escreva(x);
+fim.

@@ -1,0 +1,36 @@
+programa MODELO;
+var x, y: inteiro;
+    ativo: booleano;
+
+procedimento imprime(v: inteiro);
+inicio
+  escreva("valor: ", v);
+fim;
+
+funcao soma(a: inteiro, b: inteiro): inteiro;
+inicio
+  retorna a + b;
+fim;
+
+inicio
+  x := 0;
+  enquanto x < 10 faca
+  inicio
+    se x == 5 entao
+    inicio
+      x := x + 1;
+      continue;
+    fim
+    senao
+    inicio
+      y := soma(x, 2);
+    fim;
+    se y >= 8 entao
+    inicio
+      pare;
+    fim;
+    x := x + 1;
+  fim;
+  imprime(y);
+  escreva("fim do programa");
+fim.
