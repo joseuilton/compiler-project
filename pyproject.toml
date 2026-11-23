@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "analisador-lexico-ls"
-version = "0.1.0"
-description = "Analisador léxico da Linguagem Simplificada (projeto de Compiladores - UFAPE)"
+name = "compilador-ls"
+version = "0.2.0"
+description = "Compilador da Linguagem Simplificada (projeto de Compiladores - UFAPE)"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
@@ -14,8 +14,8 @@ dependencies = []
 notebook = ["pandas", "ipython"]
 
 [tool.setuptools]
-packages = ["lexico"]
-py-modules = ["main"]
+packages = ["lexical", "syntax"]
+py-modules = ["main", "compiler"]
 
 [project.scripts]
-lexico = "main:main"
+compilador-ls = "main:main"
