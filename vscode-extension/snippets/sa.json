@@ -1,0 +1,37 @@
+{
+  "Programa": {
+    "prefix": "programa",
+    "body": ["programa ${1:NOME};", "${2:var ${3:x}: ${4|inteiro,booleano|};}", "", "inicio", "\t$0", "fim."],
+    "description": "Esqueleto de programa"
+  },
+  "Procedimento": {
+    "prefix": "procedimento",
+    "body": ["procedimento ${1:nome}(${2:p}: ${3|inteiro,booleano|});", "inicio", "\t$0", "fim;"],
+    "description": "Declaração de procedimento"
+  },
+  "Função": {
+    "prefix": "funcao",
+    "body": ["funcao ${1:nome}(${2:p}: ${3|inteiro,booleano|}): ${4|inteiro,booleano|};", "inicio", "\t$0", "\tretorna ${5:valor};", "fim;"],
+    "description": "Declaração de função"
+  },
+  "Se": {
+    "prefix": "se",
+    "body": ["se ${1:condicao} entao", "inicio", "\t$0", "fim;"],
+    "description": "Comando condicional"
+  },
+  "Se-senão": {
+    "prefix": "sesenao",
+    "body": ["se ${1:condicao} entao", "inicio", "\t$2", "fim", "senao", "inicio", "\t$0", "fim;"],
+    "description": "Comando condicional com senao"
+  },
+  "Enquanto": {
+    "prefix": "enquanto",
+    "body": ["enquanto ${1:condicao} faca", "inicio", "\t$0", "fim;"],
+    "description": "Laço enquanto"
+  },
+  "Escreva": {
+    "prefix": "escreva",
+    "body": ["escreva(\"${1:texto}\"${2:, ${3:x}});"],
+    "description": "Comando de escrita"
+  }
+}

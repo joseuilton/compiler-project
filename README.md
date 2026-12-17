@@ -184,6 +184,17 @@ MODELO         | 0     | x       | variável     | inteiro  | -                 
 MODELO.soma    | 1     | a       | parâmetro    | inteiro  | -                  | 10:13      | 12
 ```
 
+## Extensão para o VS Code
+
+[vscode-extension/](vscode-extension/) dá destaque de sintaxe e snippets aos
+arquivos `.sa`. Também marca em vermelho os erros léxicos mais comuns. Para
+instalar:
+
+```bash
+python vscode-extension/build_vsix.py
+code --install-extension vscode-extension/linguagem-simplificada.vsix
+```
+
 ## Próximos passos (2ª VA)
 
 - **Análise semântica**, consultando a tabela: compatibilidade de tipos, aridade
@@ -191,9 +202,3 @@ MODELO.soma    | 1     | a       | parâmetro    | inteiro  | -                 
   variável ou parâmetro, chamar procedimento ou função), `retorna` só em função,
   `pare`/`continue` só dentro de `enquanto`.
 - Geração de código.
-
-## Notebook
-
-`analisador_lexico.ipynb` é a versão original do léxico, feita para o Google Colab.
-Ela ainda usa a versão **antiga** da linguagem. O código atualizado é o deste
-repositório.

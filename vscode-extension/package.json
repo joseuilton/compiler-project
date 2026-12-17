@@ -1,0 +1,30 @@
+{
+  "name": "linguagem-simplificada",
+  "displayName": "Linguagem Simplificada",
+  "description": "Destaque de sintaxe e snippets para a Linguagem Simplificada (.sa) do projeto de Compiladores (UFAPE).",
+  "version": "0.1.0",
+  "publisher": "compilador-ls",
+  "license": "MIT",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Programming Languages", "Snippets"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "linguagem-simplificada",
+        "aliases": ["Linguagem Simplificada", "sa"],
+        "extensions": [".sa"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "linguagem-simplificada",
+        "scopeName": "source.sa",
+        "path": "./syntaxes/sa.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      { "language": "linguagem-simplificada", "path": "./snippets/sa.json" }
+    ]
+  }
+}
