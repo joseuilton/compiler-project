@@ -33,8 +33,10 @@ class TestCompiler(unittest.TestCase):
         self.assertFalse(r.success)
 
     def test_command_line_exit_codes(self):
-        cases = {"modelo.sa": 0, "completo.sa": 0, "modelo_erro.sa": 1,
-                 "erros_lexicos.sa": 1, "nao_existe.sa": 2}
+        cases = {"modelo.sa": 0, "completo.sa": 0, "exemplo_completo.sa": 0,
+                 "modelo_erro.sa": 1,
+                 "erros_lexicos.sa": 1, "erros_simbolos.sa": 1,
+                 "nao_existe.sa": 2}
         for name, code in cases.items():
             with self.subTest(file=name):
                 with contextlib.redirect_stdout(io.StringIO()), \

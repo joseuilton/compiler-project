@@ -1,0 +1,208 @@
+{ =====================================================================
+  Programa de demonstracao da Linguagem Simplificada.
+  Usa todas as construcoes da gramatica, cada uma comentada.
+  ===================================================================== }
+
+{ Comentario de bloco,
+  que pode ocupar varias linhas. }
+
+programa DEMONSTRACAO;
+
+{ ---------- variaveis globais (tipos inteiro e booleano) ---------- }
+var soma, contador, limite: inteiro;
+    achou, ativo, par: booleano;
+    Valor_1, n2, MAX_ITENS: inteiro;
+
+{ ---------- procedimento com bloco vazio ---------- }
+procedimento nada;
+inicio
+fim;
+
+{ ---------- procedimento sem parametros ---------- }
+procedimento saudacao;
+inicio
+  escreva("Inicio da demonstracao");
+fim;
+
+{ ---------- procedimento com parametros (separados por ,) ---------- }
+procedimento mostra(rotulo: inteiro, ligado: booleano);
+inicio
+  escreva("rotulo = ", rotulo);
+  se ligado entao
+  inicio
+    escreva("ligado");
+  fim
+  senao
+  inicio
+    escreva("desligado");
+  fim;
+fim;
+
+{ ---------- procedimento com variavel local e sub-rotina aninhada ---------- }
+procedimento relatorio(total: inteiro);
+var i: inteiro;
+  procedimento cabecalho;
+  inicio
+    escreva("=== relatorio ===");
+  fim;
+inicio
+  cabecalho();
+  i := 1;
+  enquanto i <= total faca
+  inicio
+    escreva("item ", i);
+    i := i + 1;
+  fim;
+fim;
+
+{ ---------- funcoes com retorno de valor ---------- }
+funcao dobro(x: inteiro): inteiro;
+inicio
+  retorna x * 2;
+fim;
+
+funcao eh_par(n: inteiro): booleano;
+inicio
+  retorna (n - (n / 2) * 2) == 0;
+fim;
+
+funcao maior(a: inteiro, b: inteiro): inteiro;
+inicio
+  se a > b entao
+  inicio
+    retorna a;
+  fim
+  senao
+  inicio
+    retorna b;
+  fim;
+fim;
+
+funcao fatorial(n: inteiro): inteiro;
+inicio
+  se n <= 1 entao
+  inicio
+    retorna 1;
+  fim;
+  retorna n * fatorial(n - 1);
+fim;
+
+{ ---------- funcoes sem parametros ---------- }
+funcao zero: inteiro;
+inicio
+  retorna 0;
+fim;
+
+funcao sempre_certo: booleano;
+inicio
+  retorna verdadeiro;
+fim;
+
+{ ---------- procedimento que so escreve (a linguagem nao tem tipo vazio) ---------- }
+procedimento aviso;
+inicio
+  escreva("atencao");
+fim;
+
+{ ======================= programa principal ======================= }
+inicio
+  saudacao();
+  nada;
+
+  { atribuicoes e constantes logicas }
+  soma := 0;
+  contador := 1;
+  limite := 10;
+  MAX_ITENS := 100;
+  ativo := verdadeiro;
+  achou := falso;
+
+  { laco com continue e pare }
+  enquanto contador <= limite faca
+  inicio
+    se eh_par(contador) entao
+    inicio
+      soma := soma + contador;
+    fim;
+    se contador == 3 entao
+    inicio
+      contador := contador + 1;
+      continue;
+    fim;
+    se (soma > 20) e nao achou entao
+    inicio
+      achou := verdadeiro;
+      pare;
+    fim;
+    contador := contador + 1;
+  fim;
+
+  { lacos aninhados }
+  contador := 0;
+  enquanto contador < 3 faca
+  inicio
+    n2 := 0;
+    enquanto verdadeiro faca
+    inicio
+      n2 := n2 + 1;
+      se n2 >= contador entao
+      inicio
+        pare;
+      fim;
+    fim;
+    contador := contador + 1;
+  fim;
+
+  { expressoes aritmeticas: + - * /, sinal unario e parenteses }
+  n2 := -soma + (limite * 2 - 4) / 2;
+  Valor_1 := maior(soma, n2) + dobro(3) * fatorial(4) - zero();
+  Valor_1 := -(-n2) + MAX_ITENS;
+  n2 := 1 { comentario no meio da expressao } + 2;
+
+  { os seis operadores relacionais }
+  ativo := soma == 30;
+  ativo := soma != 0;
+  ativo := soma > 1;
+  ativo := soma >= 1;
+  ativo := soma < MAX_ITENS;
+  ativo := soma <= 100;
+
+  { operadores logicos: ou, e, nao
+    (e tem a precedencia de *, ou a de +; por isso as comparacoes vao entre parenteses) }
+  par := eh_par(soma) ou ((n2 != 0) e (n2 >= -5));
+  achou := nao (soma < 5) e (soma <= 100) ou (soma == 7);
+  achou := nao achou;
+  par := sempre_certo() e nao falso;
+
+  { chamadas de procedimentos e funcoes }
+  mostra(soma, ativo);
+  mostra(dobro(soma), eh_par(soma));
+  relatorio(3);
+  aviso();
+  aviso;
+
+  { escrita de cadeia, variavel, expressao e varios itens }
+  escreva("soma = ", soma);
+  escreva("fatorial de 5 = ", fatorial(5), " e dobro de 21 = ", dobro(21));
+  escreva(soma + contador * 2);
+  escreva("Texto com { e } dentro da cadeia");
+
+  { se / senao encadeados }
+  se soma > 100 entao
+  inicio
+    escreva("grande");
+  fim
+  senao
+  inicio
+    se soma > 20 entao
+    inicio
+      escreva("medio");
+    fim
+    senao
+    inicio
+      escreva("pequeno");
+    fim;
+  fim;
+
+  escreva("fim do programa");
+fim.
