@@ -14,7 +14,7 @@ dependencies = []
 notebook = ["pandas", "ipython"]
 
 [tool.setuptools]
-packages = ["lexical", "syntax"]
+packages = ["lexical", "syntax", "symbols"]
 py-modules = ["main", "compiler"]
 
 [project.scripts]

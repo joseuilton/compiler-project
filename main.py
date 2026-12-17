@@ -7,10 +7,11 @@ from compiler import Compiler
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
-        description="Compilador da Linguagem Simplificada (léxico + sintático).")
+        description="Compilador da Linguagem Simplificada (léxico, sintático e tabela de símbolos).")
     parser.add_argument("file", help="programa-fonte (.sa)")
     parser.add_argument("--tokens", action="store_true", help="lista os tokens")
     parser.add_argument("--tree", action="store_true", help="mostra a árvore sintática")
+    parser.add_argument("--symbols", action="store_true", help="mostra a tabela de símbolos")
     parser.add_argument("--steps", action="store_true",
                         help="mostra cada passo do algoritmo preditivo (pilha | entrada | ação)")
     args = parser.parse_args(argv)
@@ -34,15 +35,20 @@ def main(argv=None) -> int:
     if args.tree and result.tree is not None and result.success:
         print(result.tree)
         print()
+    if args.symbols and result.symbol_table is not None:
+        print(result.symbol_table)
+        print()
 
     if result.success:
-        print(f"{args.file}: programa válido (análise léxica e sintática sem erros).")
+        print(f"{args.file}: programa válido (análise léxica, sintática e tabela de símbolos sem erros).")
         return 0
 
     if result.lexical_errors:
         print(f"{len(result.lexical_errors)} erro(s) léxico(s):", file=sys.stderr)
-    else:
+    elif result.syntax_errors:
         print(f"{len(result.syntax_errors)} erro(s) sintático(s):", file=sys.stderr)
+    else:
+        print(f"{len(result.symbol_errors)} erro(s) semântico(s):", file=sys.stderr)
     for e in result.errors:
         print(f"  {e}", file=sys.stderr)
     return 1

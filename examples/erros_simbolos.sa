@@ -1,0 +1,27 @@
+{ Programa sintaticamente correto, mas com erros na tabela de símbolos. }
+programa ERROS;
+var x, y: inteiro;
+    x: booleano;
+
+procedimento p(a: inteiro, a: booleano);
+var x: booleano;
+inicio
+  x := verdadeiro;
+  z := a;
+fim;
+
+funcao f: inteiro;
+inicio
+  retorna g();
+fim;
+
+funcao g: inteiro;
+inicio
+  retorna f();
+fim;
+
+inicio
+  y := f() + w;
+  p(y, verdadeiro);
+  q;
+fim.
